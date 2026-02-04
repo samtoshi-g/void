@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Void — Let It Go</title>
+    <meta name="description" content="Type your thoughts into the void. Nothing is saved. Nothing remains. Just release.">
+    <meta property="og:title" content="Void — Let It Go">
+    <meta property="og:description" content="Type your thoughts into the void. Nothing is saved. Just release.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Crimson Pro', Georgia, serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0f0f1a 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 800px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.4);
+            margin-bottom: 60px;
+            letter-spacing: 0.15em;
+        }
+
+        .void-container {
+            width: 100%;
+            position: relative;
+        }
+
+        .void-textarea {
+            width: 100%;
+            min-height: 300px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 30px;
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-size: 1.4rem;
+            font-weight: 300;
+            line-height: 1.8;
+            color: #fff;
+            resize: none;
+            outline: none;
+            transition: all 0.5s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .void-textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+            font-style: italic;
+        }
+
+        .void-textarea:focus {
+            border-color: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.03);
+        }
+
+        /* Fading text display */
+        .fading-words {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .floating-word {
+            position: absolute;
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.6);
+            white-space: nowrap;
+            animation: fadeAway 4s forwards ease-out;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        @keyframes fadeAway {
+            0% {
+                opacity: 0.8;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+            50% {
+                opacity: 0.4;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0.8);
+                filter: blur(4px);
+            }
+        }
+
+        .stats {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.25);
+            margin-top: 20px;
+            letter-spacing: 0.1em;
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-value {
+            color: rgba(255, 255, 255, 0.4);
+            font-weight: 400;
+        }
+
+        .hint {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.2);
+            letter-spacing: 0.1em;
+            transition: opacity 0.5s ease;
+        }
+
+        .hint.hidden {
+            opacity: 0;
+        }
+
+        /* Clear animation */
+        .void-textarea.clearing {
+            animation: clearPulse 0.5s ease;
+        }
+
+        @keyframes clearPulse {
+            0% { 
+                background: rgba(255, 255, 255, 0.03);
+            }
+            50% { 
+                background: rgba(255, 255, 255, 0.08);
+                border-color: rgba(255, 255, 255, 0.2);
+            }
+            100% { 
+                background: rgba(255, 255, 255, 0.03);
+            }
+        }
+
+        /* Sound toggle */
+        .sound-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.3);
+            background: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .sound-toggle:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Quote overlay */
+        .release-quote {
+            position: fixed;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1rem;
+            font-style: italic;
+            color: rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            transition: opacity 1s ease;
+            text-align: center;
+            max-width: 400px;
+            pointer-events: none;
+        }
+
+        .release-quote.visible {
+            opacity: 1;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .title {
+                font-size: 2.5rem;
+                letter-spacing: 0.2em;
+            }
+
+            .subtitle {
+                font-size: 0.8rem;
+            }
+
+            .void-textarea {
+                font-size: 1.1rem;
+                padding: 20px;
+                min-height: 250px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <button class="sound-toggle" id="soundToggle">♪ ambient off</button>
+    
+    <div class="container">
+        <h1 class="title">VOID</h1>
+        <p class="subtitle">TYPE YOUR THOUGHTS INTO NOTHING</p>
+        
+        <div class="void-container">
+            <textarea 
+                class="void-textarea" 
+                id="voidInput"
+                placeholder="Let it out. Nothing here is saved. Nothing remains. Just you and the void..."
+                autofocus
+            ></textarea>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <span>words released</span>
+                <span class="stat-value" id="wordCount">0</span>
+            </div>
+            <div class="stat-item">
+                <span>thoughts dissolved</span>
+                <span class="stat-value" id="thoughtCount">0</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="fading-words" id="fadingWords"></div>
+    
+    <p class="hint" id="hint">press escape or pause to release</p>
+    
+    <div class="release-quote" id="releaseQuote"></div>
+
+    <!-- Web Audio for ambient sound -->
+    <script>
+        // ===== CONFIGURATION =====
+        const FADE_DELAY = 2500; // ms before text starts fading
+        const WORD_FLOAT_DURATION = 4000; // ms for floating animation
+        
+        // ===== STATE =====
+        let totalWords = 0;
+        let totalThoughts = 0;
+        let fadeTimeout = null;
+        let hasStartedTyping = false;
+        let audioContext = null;
+        let ambientEnabled = false;
+        let ambientInterval = null;
+        
+        // ===== DOM ELEMENTS =====
+        const voidInput = document.getElementById('voidInput');
+        const wordCountEl = document.getElementById('wordCount');
+        const thoughtCountEl = document.getElementById('thoughtCount');
+        const fadingWords = document.getElementById('fadingWords');
+        const hint = document.getElementById('hint');
+        const releaseQuote = document.getElementById('releaseQuote');
+        const soundToggle = document.getElementById('soundToggle');
+        const particles = document.getElementById('particles');
+        
+        // ===== QUOTES =====
+        const quotes = [
+            "Let it go.",
+            "Already gone.",
+            "The void accepts all.",
+            "Nothing remains but peace.",
+            "Released.",
+            "Into nothing.",
+            "Gone like it never was.",
+            "The weight lifts.",
+            "Breathe.",
+            "Empty. Free.",
+        ];
+        
+        // ===== PARTICLES =====
+        function createParticles() {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particles.appendChild(particle);
+            }
+        }
+        createParticles();
+        
+        // ===== AMBIENT SOUND =====
+        function initAudio() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioContext;
+        }
+        
+        function playAmbientTone() {
+            if (!ambientEnabled || !audioContext) return;
+            
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            // Random deep frequency
+            osc.frequency.value = 40 + Math.random() * 60;
+            osc.type = 'sine';
+            
+            gain.gain.value = 0;
+            gain.gain.linearRampToValueAtTime(0.02, audioContext.currentTime + 2);
+            gain.gain.linearRampToValueAtTime(0, audioContext.currentTime + 6);
+            
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 6);
+        }
+        
+        function playReleaseTone() {
+            if (!audioContext) initAudio();
+            if (audioContext.state === 'suspended') audioContext.resume();
+            
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            
+            osc.frequency.value = 200 + Math.random() * 100;
+            osc.type = 'sine';
+            
+            gain.gain.value = 0.05;
+            gain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 2);
+            
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            
+            osc.start();
+            osc.stop(audioContext.currentTime + 2);
+        }
+        
+        soundToggle.addEventListener('click', () => {
+            initAudio();
+            if (audioContext.state === 'suspended') audioContext.resume();
+            
+            ambientEnabled = !ambientEnabled;
+            soundToggle.textContent = ambientEnabled ? '♪ ambient on' : '♪ ambient off';
+            
+            if (ambientEnabled) {
+                playAmbientTone();
+                ambientInterval = setInterval(playAmbientTone, 4000);
+            } else {
+                clearInterval(ambientInterval);
+            }
+        });
+        
+        // ===== FLOATING WORDS =====
+        function createFloatingWord(word, x, y) {
+            const el = document.createElement('span');
+            el.className = 'floating-word';
+            el.textContent = word;
+            el.style.left = x + 'px';
+            el.style.top = y + 'px';
+            fadingWords.appendChild(el);
+            
+            setTimeout(() => {
+                el.remove();
+            }, WORD_FLOAT_DURATION);
+        }
+        
+        function releaseText() {
+            const text = voidInput.value.trim();
+            if (!text) return;
+            
+            // Count words
+            const words = text.split(/\s+/).filter(w => w.length > 0);
+            totalWords += words.length;
+            totalThoughts++;
+            
+            wordCountEl.textContent = totalWords;
+            thoughtCountEl.textContent = totalThoughts;
+            
+            // Create floating words at random positions
+            const rect = voidInput.getBoundingClientRect();
+            words.forEach((word, i) => {
+                setTimeout(() => {
+                    const x = rect.left + Math.random() * rect.width * 0.8;
+                    const y = rect.top + Math.random() * rect.height * 0.6;
+                    createFloatingWord(word, x, y);
+                }, i * 50);
+            });
+            
+            // Play release sound
+            if (ambientEnabled || totalThoughts === 1) {
+                playReleaseTone();
+            }
+            
+            // Clear with animation
+            voidInput.classList.add('clearing');
+            setTimeout(() => {
+                voidInput.value = '';
+                voidInput.classList.remove('clearing');
+            }, 250);
+            
+            // Show quote
+            showQuote();
+            
+            // Hide hint after first use
+            hint.classList.add('hidden');
+        }
+        
+        function showQuote() {
+            const quote = quotes[Math.floor(Math.random() * quotes.length)];
+            releaseQuote.textContent = quote;
+            releaseQuote.classList.add('visible');
+            
+            setTimeout(() => {
+                releaseQuote.classList.remove('visible');
+            }, 3000);
+        }
+        
+        // ===== AUTO-FADE =====
+        function resetFadeTimer() {
+            clearTimeout(fadeTimeout);
+            fadeTimeout = setTimeout(() => {
+                if (voidInput.value.trim()) {
+                    releaseText();
+                }
+            }, FADE_DELAY);
+        }
+        
+        // ===== EVENT HANDLERS =====
+        voidInput.addEventListener('input', () => {
+            if (!hasStartedTyping) {
+                hasStartedTyping = true;
+            }
+            resetFadeTimer();
+        });
+        
+        voidInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                releaseText();
+            }
+        });
+        
+        // Release on blur (clicking away)
+        voidInput.addEventListener('blur', () => {
+            setTimeout(() => {
+                if (voidInput.value.trim()) {
+                    releaseText();
+                }
+            }, 1000);
+        });
+        
+        // Prevent page from showing "unsaved changes" warning
+        window.addEventListener('beforeunload', () => {
+            // Intentionally empty - we want to let users leave freely
+        });
+        
+        // Focus on click anywhere
+        document.body.addEventListener('click', (e) => {
+            if (e.target !== soundToggle) {
+                voidInput.focus();
+            }
+        });
+        
+        // Touch-friendly
+        voidInput.addEventListener('touchstart', () => {
+            voidInput.focus();
+        });
+    </script>
+</body>
+</html>
